@@ -1,0 +1,20 @@
+# Tests main, then copies it to gh-pages, which GitHub Pages serves.
+name: Publish
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/*.test.mjs
+      - run: git push --force origin HEAD:gh-pages
